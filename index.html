@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHWN Microsite – PWA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#317EFB">
+  <meta name="description" content="SHWN: Self-Help Women Network – community, training, and opportunities.">
+  <script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(console.error);
+      });
+    }
+
+    // A2HS (Add to Home Screen) prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.querySelector('#installBtn');
+      if (btn) btn.style.display = 'inline-block';
+    });
+
+    async function installPWA(){
+      if (!deferredPrompt) return alert('Install prompt not available yet.');
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.querySelector('#installBtn').style.display = 'none';
+      console.log('User install choice:', outcome);
+    }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <img src="images/icon-192.png" alt="SHWN">
+    <div>
+      <h1>SHWN Microsite</h1>
+      <div class="small">Progressive Web App demo – offline capable</div>
+    </div>
+    <div style="margin-left:auto">
+      <button id="installBtn" class="install" style="display:none" onclick="installPWA()">Install App</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <span class="badge">SHWN</span>
+      <h2>Welcome to the Self-Help Women Network</h2>
+      <p>
+        This is a generic offline-capable microsite. You can customize text, add sections,
+        and link to forms, training materials, and community groups.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Quick Links</h2>
+      <div class="list">
+        <div class="item">
+          <strong>Join as DigiPreneur</strong>
+          <p class="small">Leadership & distribution income.</p>
+          <a href="#" target="_blank" rel="noopener">Apply</a>
+        </div>
+        <div class="item">
+          <strong>Creator Program</strong>
+          <p class="small">Content + affiliate promotions.</p>
+          <a href="#" target="_blank" rel="noopener">Know more</a>
+        </div>
+        <div class="item">
+          <strong>Preferred Customer</strong>
+          <p class="small">Cashback & offers.</p>
+          <a href="#" target="_blank" rel="noopener">Sign up</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How to Use Offline</h2>
+      <ol>
+        <li>Open this site once with internet. The app will pre-cache key pages.</li>
+        <li>Tap <em>Install</em> to add it to your home screen.</li>
+        <li>Now you can open it even without internet. Updates auto-apply when online.</li>
+      </ol>
+    </div>
+  </main>
+
+  <footer class="footer">© SHWN Network</footer>
+</body>
+</html>
